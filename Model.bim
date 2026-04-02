@@ -1,0 +1,460 @@
+{
+  "name": "RLS OLS",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "StudentTable",
+        "lineageTag": "08c53039-f7f3-4d92-a1cb-5b1817502c97",
+        "columns": [
+          {
+            "name": "StudentID",
+            "dataType": "int64",
+            "sourceColumn": "StudentID",
+            "formatString": "0",
+            "lineageTag": "07d79c05-953d-46ba-9180-055fde90dbea",
+            "summarizeBy": "count",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Name",
+            "dataType": "string",
+            "sourceColumn": "Name",
+            "lineageTag": "dab985c2-5a9d-4d5d-8a50-fdee9e0c82d3",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Program",
+            "dataType": "string",
+            "sourceColumn": "Program",
+            "lineageTag": "f95e2d00-5f18-4826-a2f5-1373dec4589c",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Status",
+            "dataType": "string",
+            "sourceColumn": "Status",
+            "lineageTag": "24b5afee-2be2-412d-8cb8-eb92a1d93f31",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Revenue",
+            "dataType": "int64",
+            "sourceColumn": "Revenue",
+            "formatString": "0",
+            "lineageTag": "3f9d5af5-8f69-4121-8f55-96382a312821",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Advisor",
+            "dataType": "string",
+            "sourceColumn": "Advisor",
+            "lineageTag": "9bf87b94-e0ef-46be-9a07-45eb39bff501",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Comments",
+            "dataType": "string",
+            "sourceColumn": "Comments",
+            "lineageTag": "848e9b02-e419-46ae-b007-6edf026155e5",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Priority",
+            "dataType": "string",
+            "sourceColumn": "Priority",
+            "lineageTag": "014a6dfc-ad01-42e5-86e3-12e750e5209c",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Decision",
+            "dataType": "string",
+            "sourceColumn": "Decision",
+            "lineageTag": "dabd8995-1591-415f-af6e-0fa54c4c105d",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "lineageTag": "9c05b2f3-928b-493b-8f6d-0a9e538fd183",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "StudentTable",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"C:\\Users\\KaushikaPotluri\\OneDrive - PRUDENT Technologies & Consulting, Inc\\StudentTable1.xlsx\"), null, true),",
+                "    StudentTable_Table = Source{[Item=\"StudentTable\",Kind=\"Table\"]}[Data],",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(StudentTable_Table,{{\"StudentID\", Int64.Type}, {\"Name\", type text}, {\"Program\", type text}, {\"Status\", type text}, {\"Revenue\", Int64.Type}, {\"Advisor\", type text}, {\"Comments\", type text}, {\"Priority\", type text}, {\"Decision\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "CheckUser",
+            "expression": [
+              "",
+              "VAR _user = USERPRINCIPALNAME()",
+              " ",
+              "VAR _filteredUser =",
+              "    CALCULATE(",
+              "        COUNTROWS(UserAccess),",
+              "        UserAccess[Email] = _user",
+              "    )",
+              " ",
+              "RETURN",
+              "IF(",
+              "    _filteredUser > 0,",
+              "    _user,",
+              "    \"Admin View (No RLS)\"",
+              ")"
+            ],
+            "lineageTag": "511b78ed-0eb2-457d-9dae-0e1c1f9a0cf2"
+          },
+          {
+            "name": "Revenue_Masked",
+            "expression": [
+              "",
+              "VAR _user = USERPRINCIPALNAME()",
+              "RETURN",
+              "IF(",
+              "    _user = \"kaushika.p@prudentconsulting.com\",",
+              "    SUM(StudentTable[Revenue]),   -- full access",
+              "    ROUND(SUM(StudentTable[Revenue]), -4)   -- masked (rounded)",
+              ")"
+            ],
+            "formatString": "0",
+            "lineageTag": "06793161-88ad-4d35-b24e-56bc7e50553b"
+          },
+          {
+            "name": "Revenue_Hidden",
+            "expression": [
+              "",
+              "IF(",
+              "    USERPRINCIPALNAME() = \"kaushika.p@prudentconsulting.com\",",
+              "    SUM(StudentTable[Revenue]),",
+              "    BLANK()",
+              ")"
+            ],
+            "formatString": "0",
+            "lineageTag": "70500ae9-a9a9-495c-bd97-fba33be5ed1d"
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "UserAccess",
+        "lineageTag": "8c67b2f8-93f8-4592-85d9-114c3bbee5f1",
+        "columns": [
+          {
+            "name": "Email",
+            "dataType": "string",
+            "sourceColumn": "Email",
+            "lineageTag": "4332e9c7-8a1a-40d7-a496-29fbf779d704",
+            "summarizeBy": "none",
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "lineageTag": "2dfa9eb4-8a7b-48eb-b7bc-987edd2a5d70",
+            "summarizeBy": "none",
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Role",
+            "dataType": "string",
+            "sourceColumn": "Role",
+            "lineageTag": "d632a199-ba5e-46f7-b874-281dccecb061",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "UserAccess",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"C:\\Users\\KaushikaPotluri\\OneDrive - PRUDENT Technologies & Consulting, Inc\\UserAccess.xlsx\"), null, true),",
+                "    Table1_Table = Source{[Item=\"Table1\",Kind=\"Table\"]}[Data],",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(Table1_Table,{{\"Email\", type text}, {\"Region\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "changedProperties": [
+          {
+            "property": "IsHidden"
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Region",
+        "lineageTag": "a26101bc-1a35-4cce-9b66-7e8a5d992bb8",
+        "columns": [
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "lineageTag": "a8e966cd-e38f-4e8f-8144-952cec55929f",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Region",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"C:\\Users\\KaushikaPotluri\\OneDrive - PRUDENT Technologies & Consulting, Inc\\UserAccess.xlsx\"), null, true),",
+                "    Table2_Table = Source{[Item=\"Table2\",Kind=\"Table\"]}[Data],",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(Table2_Table,{{\"Region\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "changedProperties": [
+          {
+            "property": "Name"
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "AutoDetected_0dc53bde-5b2f-4f63-8e44-9eda9ca541d3",
+        "fromTable": "StudentTable",
+        "fromColumn": "Region",
+        "toTable": "Region",
+        "toColumn": "Region",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "AutoDetected_61c6554e-92e0-4c6d-b451-6d57f19fedc0",
+        "fromTable": "UserAccess",
+        "fromColumn": "Region",
+        "toTable": "Region",
+        "toColumn": "Region",
+        "crossFilteringBehavior": "bothDirections",
+        "securityFilteringBehavior": "bothDirections"
+      }
+    ],
+    "cultures": [
+      {
+        "name": "en-US"
+      }
+    ],
+    "roles": [
+      {
+        "name": "Dynamic_RLS",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "UserAccess",
+            "filterExpression": "UserAccess[Email] = USERPRINCIPALNAME()"
+          },
+          {
+            "name": "StudentTable",
+            "columnPermissions": [
+              {
+                "name": "Revenue",
+                "metadataPermission": "none"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "c38eaee886044a408eba8a01461d77a1"
+          }
+        ]
+      },
+      {
+        "name": "Hierarchal RLS",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "StudentTable",
+            "filterExpression": [
+              "VAR _role =",
+              "   LOOKUPVALUE(",
+              "       UserAccess[Role],",
+              "       UserAccess[Email], USERPRINCIPALNAME()",
+              "   )",
+              "VAR _regions =",
+              "   CALCULATETABLE(",
+              "       VALUES(UserAccess[Region]),",
+              "       UserAccess[Email] = USERPRINCIPALNAME()",
+              "   )",
+              "   ",
+              "RETURN",
+              "IF(",
+              "   _role = \"Manager\",",
+              "   TRUE(),",
+              "   StudentTable[Region] IN _regions",
+              ")"
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "b2bb7b2ab8ba481ca8327dd94c557690"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"StudentTable\",\"UserAccess\",\"Region\"]"
+      },
+      {
+        "name": "__TEdtr",
+        "value": "1"
+      },
+      {
+        "name": "TabularEditor_SerializeOptions",
+        "value": "{\"IgnoreInferredObjects\":true,\"IgnoreInferredProperties\":true,\"IgnoreTimestamps\":true,\"SplitMultilineStrings\":true,\"PrefixFilenames\":false,\"LocalTranslations\":false,\"LocalPerspectives\":false,\"SortArrays\":false,\"LocalRelationships\":false,\"Levels\":[\"Data Sources\",\"Shared Expressions\",\"Perspectives\",\"Relationships\",\"Roles\",\"Tables\",\"Tables/Columns\",\"Tables/Hierarchies\",\"Tables/Measures\",\"Tables/Partitions\",\"Tables/Calculation Items\",\"Translations\"]}"
+      }
+    ]
+  }
+}
