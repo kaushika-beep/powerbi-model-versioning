@@ -3478,6 +3478,12 @@
               "\" | Exceeded Hours: \" & Exceeded"
             ],
             "lineageTag": "df77aedd-eee1-4550-b7b1-3e3faab4e1cf"
+          },
+          {
+            "name": "EmployeeCount",
+            "expression": "DISTINCTCOUNT('Learning Tracker'[Employee Name])",
+            "formatString": "0",
+            "lineageTag": "e213a787-51d6-4fab-8214-6b3450f0416f"
           }
         ],
         "annotations": [
