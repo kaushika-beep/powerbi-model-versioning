@@ -3460,7 +3460,7 @@
           },
           {
             "name": "Estimated Hours",
-            "expression": "SUMX('Learning Tracker','Learning Tracker'[Estimated Hours])",
+            "expression": "SUM('Learning Tracker'[Estimated Hours])",
             "formatString": "0",
             "lineageTag": "f7f33549-d32b-4c32-a0dd-c91a634f806c"
           },
